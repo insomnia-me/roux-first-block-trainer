@@ -20,7 +20,7 @@ fn solved_state_contains_the_five_green_first_block_pieces() {
 
 #[test]
 fn a_move_followed_by_its_inverse_restores_the_state() {
-    for mv in Move::ALL {
+    for &mv in Move::ALL {
         let mut state = solved_state();
         state.apply_move(mv);
         state.apply_move(mv.inverse());
@@ -30,7 +30,7 @@ fn a_move_followed_by_its_inverse_restores_the_state() {
 
 #[test]
 fn four_quarter_turns_restore_the_state() {
-    for mv in Move::QUARTER_TURNS {
+    for &mv in Move::QUARTER_TURNS {
         let mut state = solved_state();
         for _ in 0..4 {
             state.apply_move(mv);
@@ -78,4 +78,18 @@ fn rejects_invalid_orientation_values() {
         FbState::from_placements(&placements).unwrap_err(),
         ValidationError::InvalidEdgeOrientation(2)
     );
+}
+
+#[test]
+fn l_turn_matches_the_frontend_demo_coordinates() {
+    let mut state = FbState::solved();
+    state.apply_move(Move::L);
+
+    assert_eq!(state.edge_slot(Edge::WhiteGreen), EdgeSlot::BL);
+    assert_eq!(state.edge_slot(Edge::GreenRed), EdgeSlot::DL);
+    assert_eq!(state.edge_slot(Edge::GreenOrange), EdgeSlot::UL);
+    assert_eq!(state.corner_slot(Corner::WhiteGreenRed), CornerSlot::DBL);
+    assert_eq!(state.corner_orientation(Corner::WhiteGreenRed), 1);
+    assert_eq!(state.corner_slot(Corner::WhiteGreenOrange), CornerSlot::UBL);
+    assert_eq!(state.corner_orientation(Corner::WhiteGreenOrange), 2);
 }

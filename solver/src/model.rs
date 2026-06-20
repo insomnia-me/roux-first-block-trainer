@@ -329,7 +329,7 @@ impl FbState {
         for edge in &mut self.edges {
             for transform in transforms {
                 if transform.affects_faces(edge.slot.faces()) {
-                    *edge = rotate_edge(*edge, transform);
+                    *edge = rotate_edge(*edge, *transform);
                     break;
                 }
             }
@@ -337,7 +337,7 @@ impl FbState {
         for corner in &mut self.corners {
             for transform in transforms {
                 if transform.affects_faces(corner.slot.faces()) {
-                    *corner = rotate_corner(*corner, transform);
+                    *corner = rotate_corner(*corner, *transform);
                     break;
                 }
             }
@@ -410,13 +410,13 @@ macro_rules! define_moves {
     ($(($variant:ident, $notation:literal, $kind:ident, $amount:literal)),+ $(,)?) => {
         #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
         pub enum Move {
-            $($variant),+
+            $(#[serde(rename = $notation)] $variant),+
         }
 
         impl Move {
             pub const ALL: &'static [Self] = &[$(Self::$variant),+];
 
-            const fn kind(self) -> MoveKind {
+            pub(crate) const fn kind(self) -> MoveKind {
                 match self {
                     $(Self::$variant => MoveKind::$kind),+
                 }
@@ -468,21 +468,51 @@ macro_rules! define_moves {
 }
 
 define_moves!(
-    (U, "U", U, 1), (U2, "U2", U, 2), (UPrime, "U'", U, 3),
-    (D, "D", D, 1), (D2, "D2", D, 2), (DPrime, "D'", D, 3),
-    (L, "L", L, 1), (L2, "L2", L, 2), (LPrime, "L'", L, 3),
-    (R, "R", R, 1), (R2, "R2", R, 2), (RPrime, "R'", R, 3),
-    (F, "F", F, 1), (F2, "F2", F, 2), (FPrime, "F'", F, 3),
-    (B, "B", B, 1), (B2, "B2", B, 2), (BPrime, "B'", B, 3),
-    (M, "M", M, 1), (M2, "M2", M, 2), (MPrime, "M'", M, 3),
-    (E, "E", E, 1), (E2, "E2", E, 2), (EPrime, "E'", E, 3),
-    (S, "S", S, 1), (S2, "S2", S, 2), (SPrime, "S'", S, 3),
-    (UWide, "u", UWide, 1), (UWide2, "u2", UWide, 2), (UWidePrime, "u'", UWide, 3),
-    (DWide, "d", DWide, 1), (DWide2, "d2", DWide, 2), (DWidePrime, "d'", DWide, 3),
-    (LWide, "l", LWide, 1), (LWide2, "l2", LWide, 2), (LWidePrime, "l'", LWide, 3),
-    (RWide, "r", RWide, 1), (RWide2, "r2", RWide, 2), (RWidePrime, "r'", RWide, 3),
-    (FWide, "f", FWide, 1), (FWide2, "f2", FWide, 2), (FWidePrime, "f'", FWide, 3),
-    (BWide, "b", BWide, 1), (BWide2, "b2", BWide, 2), (BWidePrime, "b'", BWide, 3),
+    (U, "U", U, 1),
+    (U2, "U2", U, 2),
+    (UPrime, "U'", U, 3),
+    (D, "D", D, 1),
+    (D2, "D2", D, 2),
+    (DPrime, "D'", D, 3),
+    (L, "L", L, 1),
+    (L2, "L2", L, 2),
+    (LPrime, "L'", L, 3),
+    (R, "R", R, 1),
+    (R2, "R2", R, 2),
+    (RPrime, "R'", R, 3),
+    (F, "F", F, 1),
+    (F2, "F2", F, 2),
+    (FPrime, "F'", F, 3),
+    (B, "B", B, 1),
+    (B2, "B2", B, 2),
+    (BPrime, "B'", B, 3),
+    (M, "M", M, 1),
+    (M2, "M2", M, 2),
+    (MPrime, "M'", M, 3),
+    (E, "E", E, 1),
+    (E2, "E2", E, 2),
+    (EPrime, "E'", E, 3),
+    (S, "S", S, 1),
+    (S2, "S2", S, 2),
+    (SPrime, "S'", S, 3),
+    (UWide, "u", UWide, 1),
+    (UWide2, "u2", UWide, 2),
+    (UWidePrime, "u'", UWide, 3),
+    (DWide, "d", DWide, 1),
+    (DWide2, "d2", DWide, 2),
+    (DWidePrime, "d'", DWide, 3),
+    (LWide, "l", LWide, 1),
+    (LWide2, "l2", LWide, 2),
+    (LWidePrime, "l'", LWide, 3),
+    (RWide, "r", RWide, 1),
+    (RWide2, "r2", RWide, 2),
+    (RWidePrime, "r'", RWide, 3),
+    (FWide, "f", FWide, 1),
+    (FWide2, "f2", FWide, 2),
+    (FWidePrime, "f'", FWide, 3),
+    (BWide, "b", BWide, 1),
+    (BWide2, "b2", BWide, 2),
+    (BWidePrime, "b'", BWide, 3),
 );
 
 impl Move {
@@ -510,8 +540,22 @@ impl Move {
 pub struct ParseMoveError(String);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum MoveKind {
-    U, D, L, R, F, B, M, E, S, UWide, DWide, LWide, RWide, FWide, BWide,
+pub(crate) enum MoveKind {
+    U,
+    D,
+    L,
+    R,
+    F,
+    B,
+    M,
+    E,
+    S,
+    UWide,
+    DWide,
+    LWide,
+    RWide,
+    FWide,
+    BWide,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -604,6 +648,18 @@ fn rotate_edge(edge: EdgeState, transform: Transform) -> EdgeState {
     EdgeState { slot, orientation }
 }
 
+pub(crate) fn apply_edge_move(mut edge: EdgeState, mv: Move) -> EdgeState {
+    for _ in 0..mv.amount() {
+        for transform in mv.kind().transforms() {
+            if transform.affects_faces(edge.slot.faces()) {
+                edge = rotate_edge(edge, *transform);
+                break;
+            }
+        }
+    }
+    edge
+}
+
 fn rotate_corner(corner: CornerState, transform: Transform) -> CornerState {
     let faces = corner.slot.faces();
     let sticker_faces = match corner.orientation {
@@ -625,6 +681,30 @@ fn rotate_corner(corner: CornerState, transform: Transform) -> CornerState {
         unreachable!("corner face order must preserve chirality")
     };
     CornerState { slot, orientation }
+}
+
+pub(crate) fn apply_corner_move(mut corner: CornerState, mv: Move) -> CornerState {
+    for _ in 0..mv.amount() {
+        for transform in mv.kind().transforms() {
+            if transform.affects_faces(corner.slot.faces()) {
+                corner = rotate_corner(corner, *transform);
+                break;
+            }
+        }
+    }
+    corner
+}
+
+pub(crate) fn apply_center_move(mut face: Face, mv: Move) -> Face {
+    for _ in 0..mv.amount() {
+        for transform in mv.kind().transforms() {
+            if transform.affects_face(face) {
+                face = rotate_face(face, transform.axis, transform.direction);
+                break;
+            }
+        }
+    }
+    face
 }
 
 fn axis_index(axis: Axis) -> usize {

@@ -2,7 +2,11 @@
 /web/node_modules
 /web/dist
 /web/coverage
+/web/*.tsbuildinfo
+/web/vite.config.js
+/web/vite.config.d.ts
 /solver/pkg
+/web/src/wasm/pkg/*
+!/web/src/wasm/pkg/.gitkeep
 /.DS_Store
 /.superpowers
-
