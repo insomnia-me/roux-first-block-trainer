@@ -16,6 +16,7 @@ import {
   type Piece,
   type Placements,
 } from "../domain/placements";
+import { CUBE_RENDER_CONFIG, ORBIT_CONFIG } from "./cubeControls";
 
 interface CubeInputProps {
   placements: Placements;
@@ -151,8 +152,13 @@ export function CubeInput({ placements, selected, onPlace }: CubeInputProps) {
     <div className="cube-stage">
       <Canvas
         camera={{ position: [5.8, 4.8, 6.6], fov: 35 }}
-        dpr={[1, 2]}
-        gl={{ antialias: true, alpha: true }}
+        dpr={CUBE_RENDER_CONFIG.dpr}
+        frameloop={CUBE_RENDER_CONFIG.frameloop}
+        gl={{
+          antialias: CUBE_RENDER_CONFIG.antialias,
+          alpha: true,
+          powerPreference: "high-performance",
+        }}
       >
         <ambientLight intensity={2.1} />
         <directionalLight position={[5, 7, 6]} intensity={1.8} />
@@ -181,16 +187,14 @@ export function CubeInput({ placements, selected, onPlace }: CubeInputProps) {
           })}
         </group>
         <OrbitControls
-          enablePan={false}
-          minDistance={7}
-          maxDistance={12}
-          rotateSpeed={0.75}
-          dampingFactor={0.08}
-          enableDamping
+          enablePan={ORBIT_CONFIG.enablePan}
+          enableZoom={ORBIT_CONFIG.enableZoom}
+          enableDamping={ORBIT_CONFIG.enableDamping}
+          rotateSpeed={ORBIT_CONFIG.rotateSpeed}
         />
       </Canvas>
       <div className="cube-hint">
-        <span>Тяни — вращать</span>
+        <span>Тяни — быстро вращать</span>
         <span>Нажми на {selectedKind === "edge" ? "ребро" : "угол"}</span>
       </div>
     </div>

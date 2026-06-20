@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 
 vi.mock("./components/CubeInput", () => ({
   CubeInput: () => <div data-testid="cube-input" />,
@@ -19,5 +19,20 @@ describe("minimal application shell", () => {
     expect(screen.queryByText("Покажи, где лежат пять деталей.")).not.toBeInTheDocument();
     expect(screen.getByTestId("cube-input")).toBeVisible();
     expect(screen.getByLabelText("Детали первого блока")).toBeVisible();
+  });
+
+  it("selects target pieces with number hotkeys", () => {
+    render(<App />);
+
+    fireEvent.keyDown(window, { key: "4" });
+
+    expect(
+      screen.getByRole("button", { name: "4 · Угол · Бело-зелёно-красный угол" }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    fireEvent.keyDown(window, { key: "2" });
+    expect(
+      screen.getByRole("button", { name: "2 · Ребро · Зелёно-красное ребро" }),
+    ).toHaveAttribute("aria-pressed", "true");
   });
 });

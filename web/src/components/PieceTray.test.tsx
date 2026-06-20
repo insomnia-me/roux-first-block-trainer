@@ -15,8 +15,15 @@ describe("PieceTray", () => {
       />,
     );
 
-    expect(screen.getAllByRole("button", { name: /ребро|угол/i })).toHaveLength(5);
-    fireEvent.click(screen.getByRole("button", { name: /зелёно-красное ребро/i }));
+    expect(screen.getAllByRole("button", { name: /Ребро|Угол/ })).toHaveLength(5);
+    expect(screen.getByText("1–3 — рёбра · 4–5 — углы")).toBeVisible();
+    expect(screen.getAllByText("Ребро")).toHaveLength(3);
+    expect(screen.getAllByText("Угол")).toHaveLength(2);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "2 · Ребро · Зелёно-красное ребро",
+      }),
+    );
     expect(onSelect).toHaveBeenCalledWith("GreenRed");
   });
 
@@ -36,4 +43,3 @@ describe("PieceTray", () => {
     expect(screen.getByRole("button", { name: "Убрать деталь" })).toBeVisible();
   });
 });
-

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CubeInput } from "./components/CubeInput";
 import { PieceTray } from "./components/PieceTray";
 import { SolutionCard } from "./components/SolutionCard";
@@ -65,6 +65,28 @@ export default function App() {
   const [result, setResult] = useState<SolveResult | null>(null);
   const [solving, setSolving] = useState(false);
   const complete = useMemo(() => isComplete(placements), [placements]);
+
+  useEffect(() => {
+    const selectPieceWithHotkey = (event: KeyboardEvent) => {
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        target.matches("input, textarea, select, [contenteditable='true']")
+      ) {
+        return;
+      }
+
+      const index = Number(event.key) - 1;
+      if (index < 0 || index >= PIECES.length) return;
+
+      event.preventDefault();
+      setSelected(PIECES[index]);
+      setMessage(null);
+    };
+
+    window.addEventListener("keydown", selectPieceWithHotkey);
+    return () => window.removeEventListener("keydown", selectPieceWithHotkey);
+  }, []);
 
   const handlePlace = (slot: EdgeSlot | CornerSlot) => {
     const next = placePiece(placements, selected, slot);
