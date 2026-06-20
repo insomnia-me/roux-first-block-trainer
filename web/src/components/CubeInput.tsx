@@ -1,4 +1,4 @@
-import { OrbitControls, RoundedBox } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import { Canvas, type ThreeEvent } from "@react-three/fiber";
 import { useMemo, useState } from "react";
 import {
@@ -24,13 +24,13 @@ interface CubeInputProps {
 }
 
 const COLORS: Record<ColorName | "empty", string> = {
-  white: "#f4f2eb",
+  white: "#ffffff",
   yellow: "#f4d545",
-  green: "#21b66b",
-  blue: "#4386e8",
-  red: "#e94f55",
-  orange: "#f28b39",
-  empty: "#2a2e34",
+  green: "#27ae60",
+  blue: "#3478d4",
+  red: "#e24a4f",
+  orange: "#ef8733",
+  empty: "#d9d9d7",
 };
 
 const CENTER_COLORS: Record<Face, ColorName> = {
@@ -107,18 +107,13 @@ function Cubelet({
       }}
       onPointerLeave={() => setHovered(false)}
     >
-      <RoundedBox
-        args={[0.97, 0.97, 0.97]}
-        radius={0.08}
-        smoothness={3}
-        onClick={click}
-      >
+      <mesh onClick={click}>
+        <boxGeometry args={[0.96, 0.96, 0.96]} />
         <meshStandardMaterial
-          color={hovered ? "#3d444d" : occupied ? "#252a30" : "#181b1f"}
-          roughness={0.72}
-          metalness={0.02}
+          color={hovered ? "#5a5a58" : occupied ? "#30302f" : "#242423"}
+          roughness={0.9}
         />
-      </RoundedBox>
+      </mesh>
       {visibleFaces(position).map((face) => {
         const transform = FACE_TRANSFORMS[face];
         return (
@@ -159,9 +154,8 @@ export function CubeInput({ placements, selected, onPlace }: CubeInputProps) {
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true }}
       >
-        <ambientLight intensity={1.35} />
-        <directionalLight position={[5, 7, 6]} intensity={2.6} />
-        <directionalLight position={[-4, -2, -5]} intensity={0.7} />
+        <ambientLight intensity={2.1} />
+        <directionalLight position={[5, 7, 6]} intensity={1.8} />
         <group rotation={[0.08, -0.12, 0]}>
           {POSITIONS.map((position) => {
             const slot = slotFromPosition(position);

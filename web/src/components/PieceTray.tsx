@@ -32,10 +32,7 @@ export function PieceTray({
   return (
     <section className="piece-tray" aria-label="Детали первого блока">
       <div className="section-heading">
-        <div>
-          <span className="eyebrow">Пять деталей</span>
-          <h2>Выбери деталь</h2>
-        </div>
+        <h2>Детали</h2>
         <span className="progress-count">
           {Object.values(placements).filter(Boolean).length}/5
         </span>
@@ -93,4 +90,3 @@ export function PieceTray({
     </section>
   );
 }
-

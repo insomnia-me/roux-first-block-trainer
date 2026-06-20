@@ -98,29 +98,8 @@ export default function App() {
   };
 
   return (
-    <main>
-      <header className="site-header">
-        <a className="brand" href="./" aria-label="Roux First Block">
-          <span className="brand-mark">FB</span>
-          <span>roux trainer</span>
-        </a>
-        <div className="orientation">
-          <span>Белый ↓</span>
-          <span>Зелёный ←</span>
-          <span>Красный к себе</span>
-        </div>
-      </header>
-
-      <section className="hero">
-        <div className="intro">
-          <span className="eyebrow">First block · green</span>
-          <h1>Покажи, где лежат пять деталей.</h1>
-          <p>
-            Выбери деталь справа, нажми на её место на кубе и поверни,
-            если цвета смотрят не туда.
-          </p>
-        </div>
-
+    <main className="app">
+      <section className="trainer">
         <div className="trainer-shell">
           <CubeInput
             placements={placements}
@@ -128,6 +107,9 @@ export default function App() {
             onPlace={handlePlace}
           />
           <aside className="control-panel">
+            <p className="orientation-note">
+              Белый снизу · зелёный слева · красный спереди
+            </p>
             <PieceTray
               placements={placements}
               selected={selected}
@@ -170,13 +152,8 @@ export default function App() {
       {result && (
         <section className="solutions" id="solutions">
           <div className="solutions-title">
-            <div>
-              <span className="eyebrow">Минимум по STM</span>
-              <h2>Два способа построить блок</h2>
-            </div>
-            <p>
-              Граница фаз настоящая: собранная структура больше не ломается.
-            </p>
+            <h1>Решения</h1>
+            <span>минимум STM</span>
           </div>
           <div className="solutions-grid">
             <MethodResults title="Square + Pair" solutions={result.squarePair} />
@@ -184,11 +161,6 @@ export default function App() {
           </div>
         </section>
       )}
-
-      <footer>
-        <span>Roux First Block Trainer</span>
-        <a href="https://book.rouxers.com/fb.html">Roux Reader ↗</a>
-      </footer>
     </main>
   );
 }
