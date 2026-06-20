@@ -1,11 +1,19 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
 vi.mock("./components/CubeInput", () => ({
-  CubeInput: () => <div data-testid="cube-input" />,
+  CubeInput: ({
+    onPlace,
+  }: {
+    onPlace: (slot: "UF") => void;
+  }) => (
+    <button data-testid="cube-input" onClick={() => onPlace("UF")}>
+      Поставить выбранную деталь
+    </button>
+  ),
 }));
 
-vi.mock("./components/SolutionCard", () => ({
-  SolutionCard: () => <div data-testid="solution-card" />,
+vi.mock("./components/SolutionsPanel", () => ({
+  SolutionsPanel: () => <div data-testid="solutions-panel" />,
 }));
 
 import App from "./App";
@@ -34,5 +42,18 @@ describe("minimal application shell", () => {
     expect(
       screen.getByRole("button", { name: "2 · Ребро · Зелёно-красное ребро" }),
     ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("keeps a placed piece selected so its colors can be checked", () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByTestId("cube-input"));
+
+    expect(
+      screen.getByRole("button", {
+        name: "1 · Ребро · Бело-зелёное ребро",
+      }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Куда смотрят цвета")).toBeVisible();
   });
 });

@@ -41,5 +41,8 @@ describe("PieceTray", () => {
 
     expect(screen.getByRole("button", { name: "Повернуть деталь" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Убрать деталь" })).toBeVisible();
+    expect(screen.getByText("Куда смотрят цвета")).toBeVisible();
+    expect(screen.getByText("белый → вверх (U)")).toBeVisible();
+    expect(screen.getByText("зелёный → спереди (F)")).toBeVisible();
   });
 });

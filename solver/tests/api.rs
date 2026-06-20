@@ -32,6 +32,14 @@ fn solve_api_returns_both_method_families() {
     assert_eq!(response["ok"], true);
     assert_eq!(response["data"]["squarePair"][0]["moveCount"], 0);
     assert_eq!(response["data"]["lineLine"][0]["moveCount"], 0);
+    assert_eq!(
+        response["data"]["squarePair"][0]["states"][0]["edges"][0]["slot"],
+        "DL"
+    );
+    assert_eq!(
+        response["data"]["squarePair"][0]["states"][0]["centers"],
+        json!(["D", "U", "L", "R", "B", "F"])
+    );
 }
 
 #[test]

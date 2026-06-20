@@ -4,6 +4,24 @@ export type Face = "U" | "D" | "L" | "R" | "F" | "B";
 export type Position = readonly [number, number, number];
 export type ColorName = "white" | "yellow" | "green" | "blue" | "red" | "orange";
 
+export const FACE_LABELS: Record<Face, string> = {
+  U: "вверх",
+  D: "низ",
+  L: "слева",
+  R: "справа",
+  F: "спереди",
+  B: "сзади",
+};
+
+export const COLOR_LABELS: Record<ColorName, string> = {
+  white: "белый",
+  yellow: "жёлтый",
+  green: "зелёный",
+  blue: "синий",
+  red: "красный",
+  orange: "оранжевый",
+};
+
 const EDGE_BY_POSITION: Record<string, EdgeSlot> = {
   "0,1,1": "UF",
   "1,1,0": "UR",
@@ -84,6 +102,15 @@ export function faceColorsForPlacement(
   return Object.fromEntries(
     colors.map((color, index) => [destinationFaces[index], color]),
   );
+}
+
+export function stickerFaceAssignments(placement: Placement) {
+  const faceColors = faceColorsForPlacement(placement);
+  return Object.entries(faceColors).map(([face, color]) => ({
+    color,
+    face: face as Face,
+    faceLabel: FACE_LABELS[face as Face],
+  }));
 }
 
 export function positionKind(position: Position): "edge" | "corner" | "other" {

@@ -27,19 +27,19 @@ fn solved_position_has_zero_move_solution_for_both_methods() {
 }
 
 #[test]
-fn one_move_scramble_still_has_a_visible_two_stage_solution() {
+fn one_move_scramble_keeps_the_true_one_move_minimum() {
     let state = scrambled(&[Move::L]);
     let result = solve_first_block(&state, SolveOptions::default()).unwrap();
 
     for solution in result.square_pair.iter().chain(result.line_line.iter()) {
-        assert_eq!(solution.moves.len(), 2);
-        assert!(solution.phase_boundary < solution.moves.len());
+        assert_eq!(solution.moves, vec![Move::LPrime]);
+        assert_eq!(solution.phase_boundary, solution.moves.len());
         assert_eq!(apply_solution(&state, &solution.moves), FbState::solved());
     }
 }
 
 #[test]
-fn solutions_mark_a_real_intermediate_structure() {
+fn solutions_mark_a_valid_intermediate_boundary() {
     let state = scrambled(&[Move::U, Move::R, Move::FPrime]);
     let result = solve_first_block(
         &state,
@@ -55,10 +55,7 @@ fn solutions_mark_a_real_intermediate_structure() {
         for &mv in &solution.moves[..solution.phase_boundary] {
             phase_state.apply_move(mv);
         }
-        assert!(
-            solution.phase_boundary < solution.moves.len(),
-            "a non-solved case must visibly contain both phases"
-        );
+        assert!(solution.phase_boundary <= solution.moves.len());
         assert!(solution.intermediate.is_satisfied_by(&phase_state));
 
         for &mv in &solution.moves[solution.phase_boundary..] {

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CubeInput } from "./components/CubeInput";
 import { PieceTray } from "./components/PieceTray";
-import { SolutionCard } from "./components/SolutionCard";
+import { SolutionsPanel } from "./components/SolutionsPanel";
 import {
   EMPTY_PLACEMENTS,
   L_TURN_PLACEMENTS,
@@ -18,38 +18,7 @@ import {
   type Placements,
 } from "./domain/placements";
 import { solvePosition } from "./solver/client";
-import type { Solution, SolveResult } from "./solver/types";
-
-function MethodResults({
-  title,
-  solutions,
-}: {
-  title: string;
-  solutions: Solution[];
-}) {
-  const [selected, setSelected] = useState(0);
-  const active = solutions[selected] ?? solutions[0];
-  if (!active) return null;
-  return (
-    <div className="method-result">
-      {solutions.length > 1 && (
-        <div className="variant-tabs" aria-label={`Варианты ${title}`}>
-          {solutions.map((solution, index) => (
-            <button
-              type="button"
-              key={`${solution.moves.join("-")}-${index}`}
-              className={selected === index ? "is-active" : ""}
-              onClick={() => setSelected(index)}
-            >
-              {index + 1}
-            </button>
-          ))}
-        </div>
-      )}
-      <SolutionCard title={title} solution={active} />
-    </div>
-  );
-}
+import type { SolveResult } from "./solver/types";
 
 export default function App() {
   const demo = new URLSearchParams(window.location.search).get("demo");
@@ -97,8 +66,6 @@ export default function App() {
     setPlacements(next.placements);
     setMessage(null);
     setResult(null);
-    const nextPiece = PIECES.find((piece) => next.placements[piece] === null);
-    if (nextPiece) setSelected(nextPiece);
   };
 
   const handleSolve = async () => {
@@ -175,12 +142,9 @@ export default function App() {
         <section className="solutions" id="solutions">
           <div className="solutions-title">
             <h1>Решения</h1>
-            <span>минимум STM</span>
+            <span>выбери метод и иди по ходам слева направо</span>
           </div>
-          <div className="solutions-grid">
-            <MethodResults title="Square + Pair" solutions={result.squarePair} />
-            <MethodResults title="Line + Line" solutions={result.lineLine} />
-          </div>
+          <SolutionsPanel result={result} />
         </section>
       )}
     </main>

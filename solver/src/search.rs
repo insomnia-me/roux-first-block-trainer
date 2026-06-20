@@ -212,11 +212,7 @@ impl Search {
             ));
             return;
         }
-        let zero_move_solved_case = self.target_depth == 0 && self.start == FbState::solved();
-        if !phase_two
-            && self.intermediate.is_satisfied_by(&state)
-            && (path.len() < self.target_depth || zero_move_solved_case)
-        {
+        if !phase_two && self.intermediate.is_satisfied_by(&state) {
             self.dfs(state.clone(), true, Some(path.len()), last_kind, path);
         }
         if path.len() == self.target_depth {

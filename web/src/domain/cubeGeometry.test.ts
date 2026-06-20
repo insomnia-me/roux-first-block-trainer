@@ -1,4 +1,8 @@
-import { faceColorsForPlacement, slotFromPosition } from "./cubeGeometry";
+import {
+  faceColorsForPlacement,
+  slotFromPosition,
+  stickerFaceAssignments,
+} from "./cubeGeometry";
 
 describe("3D cube geometry", () => {
   it("maps selectable cubie coordinates to standard slots", () => {
@@ -38,5 +42,20 @@ describe("3D cube geometry", () => {
         orientation: 1,
       }),
     ).toEqual({ U: "green", F: "white" });
+  });
+
+  it("explains every sticker using readable face names", () => {
+    expect(
+      stickerFaceAssignments({
+        kind: "corner",
+        piece: "WhiteGreenOrange",
+        slot: "DFL",
+        orientation: 0,
+      }),
+    ).toEqual([
+      { color: "white", face: "D", faceLabel: "низ" },
+      { color: "orange", face: "F", faceLabel: "спереди" },
+      { color: "green", face: "L", faceLabel: "слева" },
+    ]);
   });
 });
