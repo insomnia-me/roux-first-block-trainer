@@ -6,8 +6,8 @@ An offline-first PWA for entering the five movable pieces of the green Roux
 first block on a 3D cube and studying two independently optimized solution
 families: square + pair and line + line.
 
-The fixed orientation is D=white, U=yellow, L=green, R=blue, F=red,
-B=orange. The user selects one target piece, clicks its slot on the cube and
+The fixed orientation is D=white, U=yellow, L=green, R=blue, F=orange,
+B=red. The user selects one target piece, clicks its slot on the cube and
 cycles its orientation. Only valid edge/corner slots can be selected.
 
 ## Solver
@@ -34,4 +34,3 @@ action.
 The solver is compiled to WASM and runs in a Web Worker. Vite builds an
 installable offline PWA. GitHub Actions runs Rust and web tests, builds the
 artifact and deploys `web/dist` to GitHub Pages.
-

@@ -32,17 +32,17 @@ impl Intermediate {
         match self {
             Self::FrontSquare => {
                 edge_solved(state, Edge::WhiteGreen, EdgeSlot::DL)
-                    && edge_solved(state, Edge::GreenRed, EdgeSlot::FL)
-                    && corner_solved(state, Corner::WhiteGreenRed, CornerSlot::DFL)
+                    && edge_solved(state, Edge::GreenOrange, EdgeSlot::FL)
+                    && corner_solved(state, Corner::WhiteGreenOrange, CornerSlot::DFL)
             }
             Self::BackSquare => {
                 edge_solved(state, Edge::WhiteGreen, EdgeSlot::DL)
-                    && edge_solved(state, Edge::GreenOrange, EdgeSlot::BL)
-                    && corner_solved(state, Corner::WhiteGreenOrange, CornerSlot::DBL)
+                    && edge_solved(state, Edge::GreenRed, EdgeSlot::BL)
+                    && corner_solved(state, Corner::WhiteGreenRed, CornerSlot::DBL)
             }
             Self::ELine => {
-                edge_solved(state, Edge::GreenRed, EdgeSlot::FL)
-                    && edge_solved(state, Edge::GreenOrange, EdgeSlot::BL)
+                edge_solved(state, Edge::GreenRed, EdgeSlot::BL)
+                    && edge_solved(state, Edge::GreenOrange, EdgeSlot::FL)
             }
         }
     }
@@ -382,15 +382,15 @@ struct PatternMask {
 impl PatternMask {
     const fn front_square() -> Self {
         Self {
-            edges: [true, true, false],
-            corners: [true, false],
+            edges: [true, false, true],
+            corners: [false, true],
         }
     }
 
     const fn back_square() -> Self {
         Self {
-            edges: [true, false, true],
-            corners: [false, true],
+            edges: [true, true, false],
+            corners: [true, false],
         }
     }
 

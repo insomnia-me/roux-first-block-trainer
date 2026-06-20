@@ -38,8 +38,8 @@ impl Center {
             Self::Yellow => Face::U,
             Self::Green => Face::L,
             Self::Blue => Face::R,
-            Self::Red => Face::F,
-            Self::Orange => Face::B,
+            Self::Red => Face::B,
+            Self::Orange => Face::F,
         }
     }
 
@@ -213,21 +213,21 @@ impl FbState {
                     orientation: 0,
                 },
                 EdgeState {
-                    slot: EdgeSlot::FL,
+                    slot: EdgeSlot::BL,
                     orientation: 0,
                 },
                 EdgeState {
-                    slot: EdgeSlot::BL,
+                    slot: EdgeSlot::FL,
                     orientation: 0,
                 },
             ],
             corners: [
                 CornerState {
-                    slot: CornerSlot::DFL,
+                    slot: CornerSlot::DBL,
                     orientation: 0,
                 },
                 CornerState {
-                    slot: CornerSlot::DBL,
+                    slot: CornerSlot::DFL,
                     orientation: 0,
                 },
             ],

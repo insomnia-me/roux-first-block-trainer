@@ -13,20 +13,20 @@ describe("3D cube geometry", () => {
     expect(
       faceColorsForPlacement({
         kind: "edge",
-        piece: "GreenRed",
+        piece: "GreenOrange",
         slot: "FL",
         orientation: 0,
       }),
-    ).toEqual({ F: "red", L: "green" });
+    ).toEqual({ F: "orange", L: "green" });
 
     expect(
       faceColorsForPlacement({
         kind: "corner",
         piece: "WhiteGreenOrange",
-        slot: "DBL",
+        slot: "DFL",
         orientation: 0,
       }),
-    ).toEqual({ D: "white", L: "green", B: "orange" });
+    ).toEqual({ D: "white", F: "orange", L: "green" });
   });
 
   it("rotates visible stickers with the orientation value", () => {

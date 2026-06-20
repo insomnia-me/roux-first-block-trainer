@@ -38,8 +38,8 @@ const CENTER_COLORS: Record<Face, ColorName> = {
   D: "white",
   L: "green",
   R: "blue",
-  F: "red",
-  B: "orange",
+  F: "orange",
+  B: "red",
 };
 
 const FACE_TRANSFORMS: Record<

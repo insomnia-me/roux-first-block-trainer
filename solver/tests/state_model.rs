@@ -11,11 +11,13 @@ fn solved_state_contains_the_five_green_first_block_pieces() {
     let state = solved_state();
 
     assert_eq!(state.edge_slot(Edge::WhiteGreen), EdgeSlot::DL);
-    assert_eq!(state.edge_slot(Edge::GreenRed), EdgeSlot::FL);
-    assert_eq!(state.edge_slot(Edge::GreenOrange), EdgeSlot::BL);
-    assert_eq!(state.corner_slot(Corner::WhiteGreenRed), CornerSlot::DFL);
-    assert_eq!(state.corner_slot(Corner::WhiteGreenOrange), CornerSlot::DBL);
+    assert_eq!(state.edge_slot(Edge::GreenRed), EdgeSlot::BL);
+    assert_eq!(state.edge_slot(Edge::GreenOrange), EdgeSlot::FL);
+    assert_eq!(state.corner_slot(Corner::WhiteGreenRed), CornerSlot::DBL);
+    assert_eq!(state.corner_slot(Corner::WhiteGreenOrange), CornerSlot::DFL);
     assert_eq!(state.center_at(Center::Green), roux_fb_solver::Face::L);
+    assert_eq!(state.center_at(Center::Red), roux_fb_solver::Face::B);
+    assert_eq!(state.center_at(Center::Orange), roux_fb_solver::Face::F);
 }
 
 #[test]
@@ -86,10 +88,10 @@ fn l_turn_matches_the_frontend_demo_coordinates() {
     state.apply_move(Move::L);
 
     assert_eq!(state.edge_slot(Edge::WhiteGreen), EdgeSlot::BL);
-    assert_eq!(state.edge_slot(Edge::GreenRed), EdgeSlot::DL);
-    assert_eq!(state.edge_slot(Edge::GreenOrange), EdgeSlot::UL);
-    assert_eq!(state.corner_slot(Corner::WhiteGreenRed), CornerSlot::DBL);
-    assert_eq!(state.corner_orientation(Corner::WhiteGreenRed), 1);
-    assert_eq!(state.corner_slot(Corner::WhiteGreenOrange), CornerSlot::UBL);
-    assert_eq!(state.corner_orientation(Corner::WhiteGreenOrange), 2);
+    assert_eq!(state.edge_slot(Edge::GreenRed), EdgeSlot::UL);
+    assert_eq!(state.edge_slot(Edge::GreenOrange), EdgeSlot::DL);
+    assert_eq!(state.corner_slot(Corner::WhiteGreenRed), CornerSlot::UBL);
+    assert_eq!(state.corner_orientation(Corner::WhiteGreenRed), 2);
+    assert_eq!(state.corner_slot(Corner::WhiteGreenOrange), CornerSlot::DBL);
+    assert_eq!(state.corner_orientation(Corner::WhiteGreenOrange), 1);
 }

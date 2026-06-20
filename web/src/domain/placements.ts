@@ -73,25 +73,25 @@ export const SOLVED_PLACEMENTS: Placements = {
   GreenRed: {
     kind: "edge",
     piece: "GreenRed",
-    slot: "FL",
+    slot: "BL",
     orientation: 0,
   },
   GreenOrange: {
     kind: "edge",
     piece: "GreenOrange",
-    slot: "BL",
+    slot: "FL",
     orientation: 0,
   },
   WhiteGreenRed: {
     kind: "corner",
     piece: "WhiteGreenRed",
-    slot: "DFL",
+    slot: "DBL",
     orientation: 0,
   },
   WhiteGreenOrange: {
     kind: "corner",
     piece: "WhiteGreenOrange",
-    slot: "DBL",
+    slot: "DFL",
     orientation: 0,
   },
 };
@@ -106,26 +106,26 @@ export const L_TURN_PLACEMENTS: Placements = {
   GreenRed: {
     kind: "edge",
     piece: "GreenRed",
-    slot: "DL",
+    slot: "UL",
     orientation: 0,
   },
   GreenOrange: {
     kind: "edge",
     piece: "GreenOrange",
-    slot: "UL",
+    slot: "DL",
     orientation: 0,
   },
   WhiteGreenRed: {
     kind: "corner",
     piece: "WhiteGreenRed",
-    slot: "DBL",
-    orientation: 1,
+    slot: "UBL",
+    orientation: 2,
   },
   WhiteGreenOrange: {
     kind: "corner",
     piece: "WhiteGreenOrange",
-    slot: "UBL",
-    orientation: 2,
+    slot: "DBL",
+    orientation: 1,
   },
 };
 

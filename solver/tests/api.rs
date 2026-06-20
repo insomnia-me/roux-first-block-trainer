@@ -4,10 +4,10 @@ use serde_json::{Value, json};
 fn solved_placements() -> Value {
     json!([
         {"kind":"edge","piece":"WhiteGreen","slot":"DL","orientation":0},
-        {"kind":"edge","piece":"GreenRed","slot":"FL","orientation":0},
-        {"kind":"edge","piece":"GreenOrange","slot":"BL","orientation":0},
-        {"kind":"corner","piece":"WhiteGreenRed","slot":"DFL","orientation":0},
-        {"kind":"corner","piece":"WhiteGreenOrange","slot":"DBL","orientation":0}
+        {"kind":"edge","piece":"GreenRed","slot":"BL","orientation":0},
+        {"kind":"edge","piece":"GreenOrange","slot":"FL","orientation":0},
+        {"kind":"corner","piece":"WhiteGreenRed","slot":"DBL","orientation":0},
+        {"kind":"corner","piece":"WhiteGreenOrange","slot":"DFL","orientation":0}
     ])
 }
 

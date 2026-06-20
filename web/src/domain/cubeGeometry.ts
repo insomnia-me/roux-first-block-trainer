@@ -57,8 +57,8 @@ const STICKER_COLORS: Record<Placement["piece"], readonly ColorName[]> = {
   WhiteGreen: ["white", "green"],
   GreenRed: ["red", "green"],
   GreenOrange: ["orange", "green"],
-  WhiteGreenRed: ["white", "red", "green"],
-  WhiteGreenOrange: ["white", "green", "orange"],
+  WhiteGreenRed: ["white", "green", "red"],
+  WhiteGreenOrange: ["white", "orange", "green"],
 };
 
 export function slotFromPosition(position: Position): EdgeSlot | CornerSlot | null {

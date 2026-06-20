@@ -48,22 +48,22 @@ describe("first-block placement editor", () => {
   it("is complete only when all five pieces are placed", () => {
     let placements = EMPTY_PLACEMENTS;
     placements = placePiece(placements, "WhiteGreen", "DL").placements;
-    placements = placePiece(placements, "GreenRed", "FL").placements;
-    placements = placePiece(placements, "GreenOrange", "BL").placements;
-    placements = placePiece(placements, "WhiteGreenRed", "DFL").placements;
+    placements = placePiece(placements, "GreenRed", "BL").placements;
+    placements = placePiece(placements, "GreenOrange", "FL").placements;
+    placements = placePiece(placements, "WhiteGreenRed", "DBL").placements;
     expect(isComplete(placements)).toBe(false);
-    placements = placePiece(placements, "WhiteGreenOrange", "DBL").placements;
+    placements = placePiece(placements, "WhiteGreenOrange", "DFL").placements;
     expect(isComplete(placements)).toBe(true);
   });
 
   it("ships a physically solved demo position for integration checks", () => {
     expect(isComplete(SOLVED_PLACEMENTS)).toBe(true);
     expect(SOLVED_PLACEMENTS.WhiteGreen?.slot).toBe("DL");
-    expect(SOLVED_PLACEMENTS.WhiteGreenOrange?.slot).toBe("DBL");
+    expect(SOLVED_PLACEMENTS.WhiteGreenOrange?.slot).toBe("DFL");
   });
 
   it("ships a one-turn demo position", () => {
     expect(L_TURN_PLACEMENTS.WhiteGreen?.slot).toBe("BL");
-    expect(L_TURN_PLACEMENTS.WhiteGreenRed?.orientation).toBe(1);
+    expect(L_TURN_PLACEMENTS.WhiteGreenOrange?.orientation).toBe(1);
   });
 });

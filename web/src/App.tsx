@@ -108,7 +108,7 @@ export default function App() {
           />
           <aside className="control-panel">
             <p className="orientation-note">
-              Белый снизу · зелёный слева · красный спереди
+              Белый снизу · зелёный слева · оранжевый спереди
             </p>
             <PieceTray
               placements={placements}
